@@ -60,6 +60,7 @@ progress{height:8px;accent-color:var(--teal);width:100%}
 .hero h1{margin:0 0 12px}.hero .go{font-size:17px;padding:11px 22px}
 .hero svg{position:static;width:100%;height:auto;stroke:none}.hero rect{fill:var(--card);stroke:var(--ink);stroke-width:1.5}.hero .w{fill:none;stroke:var(--teal);stroke-width:2.5}.hero text{fill:var(--ink);font:14px 'IBM Plex Mono',monospace}
 .tiles .tile{border-top:3px solid var(--teal);margin:0}.tile strong{display:block;font-size:17px}.tile small{color:var(--dim)}
+.mock .ans{display:none}#clock{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--bar);color:#fff;border:2px solid var(--amber)}
 </style></head><body>
 <header><b>Unoff<i>IPhO</i></b><nav><button data-p="calc" class="on">Calculations</button><button data-p="book">Book</button><button data-p="about">About IPhO</button></nav></header>
 <main id="calc">
@@ -86,7 +87,7 @@ grat:['Grating angle sin⁻¹(λ/d)',['λ','d'],(l,d)=>Math.asin(l/d)*180/Math.P
 unc:['g uncertainty ΔL/L + 2ΔT/T',['ΔL/L %','ΔT/T %'],(a,b)=>a+2*b,'%']};
 // [topic, text with {i}, quantities [name,value,shown], constants, formulas, target, answer, unit]
 const Q=[
-['Mechanics','A satellite moves in a circular orbit of radius {0} about the Earth, of mass {1}. Find its period.',[['r',7e6,'7.00 × 10⁶ m'],['M',5.972e24,'5.972 × 10²⁴ kg']],[['G',G,'6.674 × 10⁻¹¹ SI']],['orbit','circ'],'T',5829,'s'],
+['Mechanics','A satellite moves in a circular orbit of radius {0} about the Earth, of mass {1}. Find its period.',[['r',7e6,'7.00 × 10⁶ m'],['M',5.972e24,'5.972 × 10²⁴ kg']],[['G',G,'6.674 × 10⁻¹¹ N m² kg⁻²']],['orbit','circ'],'T',5829,'s'],
 ['Modern physics','A muon with proper lifetime {0} travels at {1} of light speed. How far does it travel, on average, in the laboratory frame?',[['τ₀',2.197e-6,'2.197 × 10⁻⁶ s'],['v/c',.98,'0.980']],[['c',c,'2.998 × 10⁸ m s⁻¹']],['gam','mul'],'d',3244,'m'],
 ['Thermal physics','Find the rms speed of helium atoms, molar mass {0}, at {1}.',[['M',.004003,'4.003 × 10⁻³ kg mol⁻¹'],['T',300,'300 K']],[['R',8.314,'8.314 J K⁻¹ mol⁻¹']],['rms'],'v',1367,'m s⁻¹'],
 ['Electricity & magnetism','A proton moving at {0} enters a uniform field of {1} at right angles. Find the period of its circular motion.',[['v',3e6,'3.00 × 10⁶ m s⁻¹'],['B',.5,'0.500 T']],[['m',1.6726e-27,'1.6726 × 10⁻²⁷ kg'],['q',1.602e-19,'1.602 × 10⁻¹⁹ C']],['gyro','circ'],'T',1.312e-7,'s'],
@@ -112,14 +113,14 @@ add2('Intermediate Challenge','Kettle','A {0} kettle heats {1} of water by {2}. 
 add2('Senior Challenge','Projectile','A ball is thrown horizontally at {0} from a height of {1}. How far away does it land?',[['v',15,'15 m s⁻¹'],['h',20,'20 m']],[g],['fall'],'x',30.29,'m');
 add2('Senior Challenge','Internal resistance','A cell of emf {0} and internal resistance {1} drives a {2} load. Find the power in the load.',[['E',9,'9.0 V'],['r',1.5,'1.5 Ω'],['R',7.5,'7.5 Ω']],[],['cur','pw'],'P',7.5,'W');
 add2('Round 0','Rough slope','A block slides down a slope at {0} to the horizontal. The friction coefficient is {1}. Find its acceleration.',[['θ',30,'30°'],['μ',.2,'0.20']],[g],['ramp'],'a',3.206,'m s⁻²');
-add2('Round 0','Leaving the Moon','The Moon has mass {0} and radius {1}. Find the escape speed from its surface.',[['M',7.35e22,'7.35 × 10²² kg'],['R',1.737e6,'1.737 × 10⁶ m']],[['G',G,'6.674 × 10⁻¹¹ SI']],['esc'],'v',2377,'m s⁻¹');
+add2('Round 0','Leaving the Moon','The Moon has mass {0} and radius {1}. Find the escape speed from its surface.',[['M',7.35e22,'7.35 × 10²² kg'],['R',1.737e6,'1.737 × 10⁶ m']],[['G',G,'6.674 × 10⁻¹¹ N m² kg⁻²']],['esc'],'v',2377,'m s⁻¹');
 add2('Round 1','Photoelectrons','Light of wavelength {0} strikes a metal of work function {1}. Find the maximum electron kinetic energy.',[['λ',250e-9,'250 nm'],['φ',2.3,'2.30 eV']],[['h',6.626e-34,'6.626 × 10⁻³⁴ J s'],['c',c,'2.998 × 10⁸ m s⁻¹'],['e',1.602e-19,'1.602 × 10⁻¹⁹ C']],['photo'],'K',2.66,'eV');
 add2('Round 1','Bouncing ball','A ball is dropped from {0}. Each bounce multiplies its speed by {1}. Find the total time until it comes to rest.',[['h',1.8,'1.8 m'],['k',.8,'0.80']],[g],['fall','bounce'],'t',5.452,'s');
 add2('Round 2','Rolling cylinder','A uniform solid cylinder rolls from rest without slipping, descending a height {0}. Find its final speed.',[['h',.75,'0.75 m']],[g],['roll'],'v',3.132,'m s⁻¹');
 add2('Round 2','Falling rod','A rod of mass {0} falls while sliding on vertical rails {1} apart in a horizontal field {2} normal to their plane. The circuit resistance is {3}. Find the terminal speed.',[['m',.02,'0.020 kg'],['L',.5,'0.50 m'],['B',.4,'0.40 T'],['R',2,'2.0 Ω']],[g],['term'],'v',9.81,'m s⁻¹');
 add2('IPhO','Fast proton','A proton has kinetic energy {0} and rest energy {1}. Find its speed as a fraction of c.',[['K',1000,'1000 MeV'],['E₀',938.3,'938.3 MeV']],[],['beta'],'v/c',.875,'');
 add2('IPhO','Planet temperature','A star of surface temperature {0} and radius {1} is {2} from a rapidly rotating black-body planet. Find the planet’s equilibrium temperature.',[['T',5772,'5772 K'],['R',6.96e8,'6.96 × 10⁸ m'],['d',1.496e11,'1.496 × 10¹¹ m']],[],['teq'],'Tₚ',278.4,'K');
-const K={g:[9.81,'m s⁻²'],G:[6.674e-11,'SI'],c:[2.998e8,'m s⁻¹'],h:[6.626e-34,'J s'],e:[1.602e-19,'C'],R:[8.314,'J K⁻¹ mol⁻¹']};
+const K={g:[9.81,'m s⁻²'],G:[6.674e-11,'N m² kg⁻²'],c:[2.998e8,'m s⁻¹'],h:[6.626e-34,'J s'],e:[1.602e-19,'C'],R:[8.314,'J K⁻¹ mol⁻¹']};
 const show=(v,u)=>v.replace(/e(-?\d+)/,(m,p)=>' × 10'+[...p].map(d=>d==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join(''))+' '+u;
 // parts: [formula label, inputs, function, answer name, unit]; an input '=x' is an earlier answer
 function P(stage,topic,text,parts){const qs=[],V={},cs=[],fs=[],ans=[];text=text.replace(/\{([^=}]+)=([\d.e+-]+) ?([^}]*)\}/g,(m,n,v,u)=>{V[n]=+v;qs.push([n,+v,show(v,u)]);return `{${qs.length-1}}`});
@@ -174,6 +175,79 @@ S(O,'Blown-away dust','A star of luminosity {L=3.83e26 W} and mass {M=1.99e30 kg
 P(O,'Transfer to Mars (2 parts)','A craft leaves a circular solar orbit of radius {a=1.496e11 m} on a minimum-energy transfer to one of radius {b=2.279e11 m}. The star has mass {M=1.99e30 kg}. Find the first speed boost and the transfer time.',[['√(GM/a)(√(2b/(a+b)) − 1)','G M a b',(G,M,a,b)=>Math.sqrt(G*M/a)*(Math.sqrt(2*b/(a+b))-1),'Δv','m s⁻¹'],['π√((a+b)³/8GM)','a b G M',(a,b,G,M)=>Math.PI*Math.sqrt((a+b)**3/8/G/M),'t','s']]);
 });
 tag('Modern physics',()=>P(O,'Muon from a pion at rest (3 parts)','A pion at rest, rest energy {P=139.6 MeV}, decays to a muon, rest energy {Q=105.7 MeV}, and a massless neutrino. The muon proper lifetime is {τ=2.197e-6 s}. Find the muon energy, its speed as v/c and its mean distance travelled.',[['(P² + Q²)/2P','P Q',(P,Q)=>(P*P+Q*Q)/2/P,'E','MeV'],['√(1 − Q²/E²)','Q E',(Q,E)=>Math.sqrt(1-(Q/E)**2),'β',''],['βcτE/Q','β c τ E Q',(b,c,t,E,Q)=>b*c*t*E/Q,'d','m']]));
+const X=Math,D=X.PI/180;
+tag('Mechanics',()=>{
+S(I,'Average speed','A runner covers {d=400 m} in {t=64 s}. Find the average speed.','d/t','d t',(d,t)=>d/t,'v','m s⁻¹');
+S(I,'Weight on Mars','A rover of mass {m=900 kg} sits where {f=3.71 N kg⁻¹} is the field strength. Find its weight.','mf','m f',(m,f)=>m*f,'W','N');
+S(I,'Pressure','A {F=600 N} person stands on an area {A=0.030 m²}. Find the pressure.','F/A','F A',(F,A)=>F/A,'p','Pa');
+S(J,'Acceleration distance','A train starts at {u=5.0 m s⁻¹} and accelerates at {a=0.80 m s⁻²} for {t=20 s}. How far does it go?','ut + ½at²','u a t',(u,a,t)=>u*t+a*t*t/2,'s','m');
+S(J,'Impulse','A {m=0.16 kg} ball reverses from {u=25 m s⁻¹} to {v=20 m s⁻¹} in {t=0.004 s}. Find the average force.','m(u+v)/t','m u v t',(m,u,v,t)=>m*(u+v)/t,'F','N');
+S(Z,'Top of a hill','Find the greatest speed at which a car stays on a crest of radius {r=45 m}.','√(gr)','g r',(g,r)=>X.sqrt(g*r),'v','m s⁻¹');
+S(Z,'Vertical spring','A {m=0.40 kg} mass oscillates on a spring of stiffness {k=25 N m⁻¹}. Find the period.','2π√(m/k)','m k',(m,k)=>2*X.PI*X.sqrt(m/k),'T','s');
+S(A,'Projectile range','A shot leaves level ground at {v=28 m s⁻¹}, {θ=35 °} above horizontal. Find the range.','v² sin 2θ/g','v θ g',(v,a,g)=>v*v*X.sin(2*a*D)/g,'x','m');
+S(B,'Sliding off a sphere','A particle slides from rest at the top of a smooth sphere of radius {r=1.2 m}. How far has it dropped vertically when it leaves?','r/3','r',r=>r/3,'y','m');
+S(O,'Escape from orbit','A probe orbits a star of mass {M=2.0e30 kg} in a circle of radius {r=2.3e11 m}. Find the minimum speed boost needed to escape.','(√2 − 1)√(GM/r)','G M r',(G,M,r)=>(X.SQRT2-1)*X.sqrt(G*M/r),'Δv','m s⁻¹');
+});
+tag('Electricity & magnetism',()=>{
+S(I,'Resistance','A lamp takes {I=0.25 A} at {V=6.0 V}. Find its resistance.','V/I','V I',(V,I)=>V/I,'R','Ω');
+S(I,'Power','A heater draws {I=8.0 A} from {V=230 V}. Find its power.','VI','V I',(V,I)=>V*I,'P','W');
+S(J,'Wire resistance','Find the resistance of {L=2.0 m} of wire, area {A=1.0e-7 m²}, resistivity {ρ=4.9e-7 Ω m}.','ρL/A','ρ L A',(p,L,A)=>p*L/A,'R','Ω');
+S(J,'Potential divider','{V=12 V} is applied across {X=3000 Ω} and {Y=1000 Ω} in series. Find the voltage across the second.','VY/(X+Y)','V X Y',(V,x,y)=>V*y/(x+y),'U','V');
+S(Z,'Coulomb force','Charges {a=2.0e-6 C} and {b=3.0e-6 C} are {r=0.15 m} apart. Find the force. Take {k=8.99e9 N m² C⁻²}.','kab/r²','k a b r',(k,a,b,r)=>k*a*b/r/r,'F','N');
+S(Z,'Capacitor energy','A {C=2200e-6 F} capacitor is charged to {V=16 V}. Find the stored energy.','½CV²','C V',(C,V)=>C*V*V/2,'E','J');
+S(A,'RC decay','A capacitor at {V=9.0 V} discharges with time constant {τ=4.0 s}. Find its voltage after {t=6.0 s}.','V e^(−t/τ)','V t τ',(V,t,T)=>V*X.exp(-t/T),'U','V');
+S(A,'Induced e.m.f.','A {L=0.30 m} rod moves at {v=4.0 m s⁻¹} at right angles to a field of {B=0.50 T}. Find the e.m.f.','BLv','B L v',(B,L,v)=>B*L*v,'ε','V');
+S(B,'LC circuit','An inductor of {L=0.020 H} is joined to a {C=5.0e-6 F} capacitor. Find the oscillation frequency.','1/(2π√(LC))','L C',(L,C)=>1/(2*X.PI*X.sqrt(L*C)),'f','Hz');
+S(O,'Velocity selector','Ions pass undeflected through crossed fields {E=3.0e4 V m⁻¹} and {B=0.15 T}, then circle in the same B alone. Their charge-to-mass ratio is {s=4.8e7 C kg⁻¹}. Find the radius.','E/(sB²)','E s B',(E,s,B)=>E/(s*B*B),'r','m');
+});
+tag('Waves & optics',()=>{
+S(I,'Frequency','A wave has period {T=0.0025 s}. Find its frequency.','1/T','T',T=>1/T,'f','Hz');
+S(I,'Wavelength of radio','A station broadcasts at {f=9.8e7 Hz}. Find the wavelength.','c/f','c f',(c,f)=>c/f,'λ','m');
+S(J,'Refractive index','Light travels at {v=2.0e8 m s⁻¹} in a material. Find its refractive index.','c/v','c v',(c,v)=>c/v,'n','');
+S(J,'Critical angle','Find the critical angle for glass of index {n=1.52} in air.','sin⁻¹(1/n)','n',n=>X.asin(1/n)/D,'θ','°');
+S(Z,'Double slit','Slits {d=0.25e-3 m} apart are lit with {λ=630e-9 m} light; the screen is {L=1.8 m} away. Find the fringe spacing.','λL/d','λ L d',(l,L,d)=>l*L/d,'w','m');
+S(Z,'Open pipe','Find the fundamental frequency of a pipe open at both ends, length {L=0.75 m}, with {v=340 m s⁻¹}.','v/2L','v L',(v,L)=>v/2/L,'f','Hz');
+S(A,'Beats','Forks of {a=440 Hz} and {b=446 Hz} sound together. Find the beat frequency.','b − a','a b',(a,b)=>b-a,'f','Hz');
+S(A,'Polarisers','Polarised light of intensity {I=12 W m⁻²} meets a polariser at {θ=30 °}. Find the transmitted intensity.','I cos²θ','I θ',(I,a)=>I*X.cos(a*D)**2,'J','W m⁻²');
+S(B,'Resolving power','Find the smallest angle, in radians, resolved by an aperture {D=0.10 m} at {λ=550e-9 m}.','1.22λ/D','λ D',(l,d)=>1.22*l/d,'θ','rad');
+S(O,'Brewster angle','Find the polarising angle for light in air reflecting from water of index {n=1.33}.','tan⁻¹ n','n',n=>X.atan(n)/D,'θ','°');
+});
+tag('Thermal physics',()=>{
+S(I,'Heating a block','How much energy warms {m=2.0 kg} of aluminium, {c=900 J kg⁻¹ K⁻¹}, by {ΔT=15 K}?','mcΔT','m c ΔT',(m,c,t)=>m*c*t,'E','J');
+S(I,'Boiling','A {P=2000 W} element boils water with latent heat {L=2.26e6 J kg⁻¹}. How long to boil away {m=0.10 kg}?','mL/P','m L P',(m,L,P)=>m*L/P,'t','s');
+S(J,'Boyle’s law','Gas at {p=1.0e5 Pa} and {V=6.0e-3 m³} is compressed slowly to {W=2.0e-3 m³}. Find the pressure.','pV/W','p V W',(p,V,W)=>p*V/W,'q','Pa');
+S(J,'Charles’s law','A balloon of {V=2.0 L} at {T=290 K} warms to {H=320 K} at constant pressure. Find its volume.','VH/T','V H T',(V,H,T)=>V*H/T,'U','L');
+S(Z,'Mixing water','{a=0.20 kg} of water at {x=80 °C} mixes with {b=0.30 kg} at {y=20 °C}. Find the final temperature.','(ax+by)/(a+b)','a x b y',(a,x,b,y)=>(a*x+b*y)/(a+b),'T','°C');
+S(Z,'Molecular energy','Find the mean translational kinetic energy of a molecule at {T=300 K}. Use {k=1.38e-23 J K⁻¹}.','3kT/2','k T',(k,T)=>1.5*k*T,'E','J');
+S(A,'Radiating sphere','A black sphere of radius {r=0.050 m} is at {T=500 K}. Find the power it radiates, with {σ=5.67e-8 W m⁻² K⁻⁴}.','4πr²σT⁴','r σ T',(r,s,T)=>4*X.PI*r*r*s*T**4,'P','W');
+S(A,'First law','A gas absorbs {Q=500 J} and expands by {ΔV=1.5e-3 m³} at {p=1.0e5 Pa}. Find the rise in internal energy.','Q − pΔV','Q p ΔV',(Q,p,v)=>Q-p*v,'ΔU','J');
+S(B,'Adiabatic compression','Air at {T=290 K} is compressed adiabatically to one tenth of its volume ({r=10}), with {γ=1.4}. Find its temperature.','T r^(γ−1)','T r γ',(T,r,g)=>T*r**(g-1),'U','K');
+S(O,'Isothermal atmosphere','At what height does pressure halve in an isothermal atmosphere at {T=250 K}, molar mass {M=0.029 kg mol⁻¹}?','RT ln2/(Mg)','R T M g',(R,T,M,g)=>R*T*X.LN2/M/g,'H','m');
+});
+tag('Modern physics',()=>{
+S(I,'Half-lives','A source of activity {A=800 Bq} is left for {n=3} half-lives. Find its activity.','A/2ⁿ','A n',(A,n)=>A/2**n,'B','Bq');
+S(J,'Photon energy','Find the energy of a photon of frequency {f=6.0e14 Hz}.','hf','h f',(h,f)=>h*f,'E','J');
+S(J,'Decay constant','An isotope has half-life {T=5730 years}. Find its decay constant per year.','ln2/T','T',T=>X.LN2/T,'λ','year⁻¹');
+S(Z,'Mass defect','A reaction loses {m=3.1e-29 kg}. Find the energy released.','mc²','m c',(m,c)=>m*c*c,'E','J');
+S(A,'Stopping voltage','Photons of energy {E=4.1 eV} hit a metal of work function {φ=2.3 eV}. Find the stopping voltage.','(E − φ)/e','E φ',(E,p)=>E-p,'V','V');
+S(A,'Carbon dating','A sample keeps a fraction {f=0.30} of its original carbon-14, half-life {T=5730 years}. Find its age.','T ln(1/f)/ln2','f T',(f,T)=>T*X.log(1/f)/X.LN2,'t','years');
+S(B,'Hydrogen line','Find the wavelength emitted when hydrogen falls from {n=3} to {m=2}. Use {X=1.097e7 m⁻¹}.','1/[X(1/m² − 1/n²)]','X m n',(x,m,n)=>1/(x*(1/m/m-1/n/n)),'λ','m');
+S(B,'Length contraction','A rod of proper length {L=10 m} passes at {β=0.80} of light speed. Find its measured length.','L√(1−β²)','L β',(L,b)=>L*X.sqrt(1-b*b),'l','m');
+S(O,'Relativistic momentum','A particle of rest energy {E=938 MeV} moves at {β=0.60} of light speed. Find pc.','γβE','β E',(b,E)=>b*E/X.sqrt(1-b*b),'pc','MeV');
+S(O,'Head-on collider','Two protons, each of total energy {E=6500 GeV}, collide head on. A fixed-target beam would need what energy to match, given rest energy {m=0.938 GeV}?','2E²/m − m','E m',(E,m)=>2*E*E/m-m,'W','GeV');
+});
+tag('Experimental skills',()=>{
+S(I,'Range uncertainty','Readings range from {a=4.82 cm} to {b=4.90 cm}. Estimate the uncertainty as half the range.','(b − a)/2','a b',(a,b)=>(b-a)/2,'u','cm');
+S(I,'Many swings','{n=20} swings take {t=28.4 s}. Find the period.','t/n','t n',(t,n)=>t/n,'T','s');
+S(J,'Density uncertainty','Mass is known to {a=0.5 %} and volume to {b=2.0 %}. Find the percentage uncertainty in density.','a + b','a b',(a,b)=>a+b,'p','%');
+S(J,'Percentage difference','You measure g as {m=9.62 m s⁻²}. Find the percentage difference from the accepted value.','100|g − m|/g','g m',(g,m)=>100*X.abs(g-m)/g,'p','%');
+S(Z,'Resistivity from gradient','A graph of resistance against length has gradient {m=4.4 Ω m⁻¹} for wire of area {A=1.1e-7 m²}. Find the resistivity.','mA','m A',(m,A)=>m*A,'ρ','Ω m');
+S(Z,'Area uncertainty','A wire’s diameter has a {p=1.5 %} uncertainty. Find that of its cross-sectional area.','2p','p',p=>2*p,'q','%');
+S(A,'Planck from graph','A graph of stopping voltage against frequency has gradient {m=4.14e-15 V s}. Find the Planck constant.','me','m e',(m,e)=>m*e,'H','J s');
+S(A,'Spring gradient','A graph of T² against mass has gradient {m=1.6 s² kg⁻¹}. Find the spring constant.','4π²/m','m',m=>4*X.PI**2/m,'k','N m⁻¹');
+S(B,'Power law','Two points on a power law are x = {a=2.0} with y = {b=12} and x = {d=8.0} with y = {f=96}. Find the exponent.','ln(f/b)/ln(d/a)','a b d f',(a,b,d,f)=>X.log(f/b)/X.log(d/a),'n','');
+S(O,'Standard error','{n=16} readings have standard deviation {s=0.24 mm}. Find the standard error of the mean.','s/√n','s n',(s,n)=>s/X.sqrt(n),'u','mm');
+});
 let i=0,N=[],sel=null,z=1,solved=[];
 try{solved=JSON.parse(localStorage.getItem('ipho')||'[]')}catch(e){}
 const fmt=v=>v==null?'?':String(Number(v.toPrecision(4)));
@@ -291,7 +365,7 @@ const cl=el('a','Licence');cl.href='https://creativecommons.org/licenses/by/4.0/
 function showPaper(){const [y,letters,list,pics]=PAPERS[+yr.value];qs.replaceChildren();list.forEach(([mc,nums,ans],k)=>{const box=el('section','','tile'),img=new Image(),out=el('p',''),t=tick(y+'-'+k);img.loading='lazy';img.src=pics[k];img.alt=y+' paper, question '+(k+1);img.style.cssText='display:block;max-width:100%;background:#fff';box.append(img);
 if(mc)for(const x of letters)box.append(el('button',x,'',()=>{out.textContent=mc.includes(x)?'✓ Correct':'Not this one. Try again.';if(mc.includes(x))t.mark()}));
 for(const [label,lo,hi] of nums){const f=document.createElement('input');f.type='number';f.step='any';f.setAttribute('aria-label',label);f.placeholder=label;f.onchange=()=>out.textContent=f.value===''?'':+f.value>=lo&&+f.value<=hi?`✓ ${label}: within range`:`Check again: ${label}`;box.append(f)}
-box.append(el('button','Solve on canvas','go',()=>solve(y,k)));box.append(el('button','Show answer','',()=>out.textContent=ans?(mc?[...mc].join(' or ')+'. ':'')+ans:'Answer: '+mc),out);box.append(t);qs.append(box)})}
+box.append(el('button','Solve on canvas','go',()=>solve(y,k)));box.append(el('button','Show answer','ans',()=>out.textContent=ans?(mc?[...mc].join(' or ')+'. ':'')+ans:'Answer: '+mc),out);box.append(t);qs.append(box)})}
 yr.onchange=showPaper;showPaper();
 const hb=el('button','Home');hb.dataset.p='home';nav.prepend(hb);const hm=el('main','');hm.id='home';hm.hidden=true;$('header').after(hm);
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-p]').forEach(o=>o.classList.toggle('on',o===b));['home','calc','book','about','drill','progress','paper'].forEach(p=>$('#'+p).hidden=p!==b.dataset.p);if(b.dataset.p==='calc')draw()});
@@ -313,12 +387,8 @@ const find=document.createElement('input');find.id='find';find.type='search';fin
 find.oninput=()=>{const t=find.value.trim().toLowerCase();document.querySelectorAll('#book details').forEach(d=>{let hit=false;d.querySelectorAll('li').forEach(li=>{const m=(li.textContent+d.querySelector('summary').textContent).toLowerCase().includes(t);li.hidden=!m;hit=hit||m});d.hidden=!hit;d.open=!!t&&hit})};
 const rad=Math.PI/180,OPS={o_add:['a + b',['a','b'],(a,b)=>a+b],o_sub:['a − b',['a','b'],(a,b)=>a-b],mul:['a × b'],div:['a ÷ b'],o_pow:['a to the power b',['a','b'],Math.pow],o_sqrt:['√a',['a'],Math.sqrt],o_sin:['sin (degrees)',['θ'],a=>Math.sin(a*rad)],o_cos:['cos (degrees)',['θ'],a=>Math.cos(a*rad)],o_tan:['tan (degrees)',['θ'],a=>Math.tan(a*rad)],o_asin:['sin⁻¹',['a'],a=>Math.asin(a)/rad],o_atan:['tan⁻¹',['a'],a=>Math.atan(a)/rad],o_ln:['ln a',['a'],Math.log],o_exp:['e^a',['a'],Math.exp]};
 for(const [k,v] of Object.entries(OPS))if(v[1])F[k]=[...v,''];
-const GIV={2025:['','area=1e13 depth=2000 R_E=6.4e6','v=1 paper=2e-4 r_in=0.02 r_out=0.06','speed_ratio=2','stars=1e11 diameter_ly=1e5 thick_ly=1000','','distance=4000 height=2 catches=100','latitude=52 R_E=6.4e6 day=86400','mass=100 bottle_m3=5e-4 water=1000','R=4 target=7','m=250 wheel_r=0.35 X=1.1 Y=0.6 mph=60 mile=1610','h1=55000 v1=980 h2=88000 v2=600','d1=0.005 d2=0.004 height=0.03 volume=2e-4'],
-2024:['','distance=3e8 walk=1.4','mass=0.001 accel=0.01 dynes=50','rise=1 R_E=6.4e6','','','','gap=12 wall=0.3 fly=1.6','','P=60 d=0.2 AU=1.5e11','Q=20 E=2.4e10 breakdown=1e6 I=1200 interval=120 R_E=6.37e6 layer=1000','D=0.6215 tread_new=0.0085 tread_old=0.0016 mph=70','P=1100 V=230 T1=20 T2=300 t=5 c=450 density=8310 d=0.001','side=40 H=40 density=2500 kcal=800 J_per_kcal=4180','','h_lion=0.8 h_giraffe=3.5 R=6.37e6','mug=2e-4 per_day=0.002 days=21900 ocean_frac=0.6 depth=5000 R_E=6.4e6'],
-2023:['distance=4e7 wheel_d=0.6','height=4','f=165 d=157 v=330','','length=0.34 v_top=2.6 v_bottom=4.2','theta=30','d=1 T=0.84','l=1','V_open=5 R=2 drop=0.1 R2=0.4 supply=240 R_low=1e5 I_dev=4e-4 V_meter=90 range=300 I_full=1e-3','p_max=2000 r1=0.02 r2=0.04 r3=0.06 p1=1800 p2=1300'],
-2022:['R_E=6.37e6 density=5500','','m=0.001 d=0.01 t=10','','f=60000 v=330','','V=1e-10 area=0.1','','a_lead=12 a_concrete=60 y=1000','P=50 V=230 T_hot=2250 T_room=300 bulb_P=24 bulb_V=12 length=0.12 c=134 density=19300 resistivity=6.6e-7','pd=5 power=2'],
-2020:['t=3e-7 r=0.1 water=1000','','ring=27000','','m=4 angle=40','mach=3 height=15000','radius=4 T=2','','fraction=0.25 ratio=0.8333','density=971 M=0.023','','Vc=1.8 emf=5 I=0.024 period=0.04 slope=0.04 I_max=0.01']};
-const CON=[['π',Math.PI],['g',9.81],['c',3e8],['e',1.6e-19],['h',6.63e-34],['m_e',9.11e-31],['m_p',1.67e-27],['N_A',6.02e23]];
+const GIV={"2025": ["", "area=1e13 m²;depth=2000 m;R_E=6.4e6 m", "v=1 m s⁻¹;paper=2e-4 m;r_in=0.02 m;r_out=0.06 m", "speed_ratio=2", "stars=1e11;diameter=1e5 ly;thickness=1000 ly", "", "distance=4000 m;height=2 m;catches=100", "latitude=52 °;R_E=6.4e6 m;day=86400 s", "mass=100 kg;bottle=5e-4 m³;water_density=1000 kg m⁻³", "R=4 Ω;target=7 Ω", "m=250 kg;wheel_r=0.35 m;X=1.1 m;Y=0.6 m;speed=60 mph;mile=1610 m", "h1=55000 m;v1=980 m s⁻¹;h2=88000 m;v2=600 m s⁻¹", "d1=0.005 m;d2=0.004 m;height=0.03 m;volume=2e-4 m³"], "2024": ["", "distance=3e8 m;walking_speed=1.4 m s⁻¹", "mass=0.001 kg;accel=0.01 m s⁻²;dynes=50 dyn", "rise=1 m;R_E=6.4e6 m", "", "", "", "gap=12 m;wall_speed=0.3 m s⁻¹;fly_speed=1.6 m s⁻¹", "", "P=60 W;d=0.2 m;AU=1.5e11 m", "Q=20 C;E=2.4e10 J;breakdown=1e6 V m⁻¹;I=1200 A;interval=120 s;R_E=6.37e6 m;layer=1000 m", "D=0.6215 m;tread_new=0.0085 m;tread_old=0.0016 m;reading=70 mph", "P=1100 W;V=230 V;T1=20 °C;T2=300 °C;t=5 s;c=450 J kg⁻¹ K⁻¹;density=8310 kg m⁻³;d=0.001 m", "side=40 m;H=40 m;density=2500 kg m⁻³;daily_output=800 kcal;per_kcal=4180 J", "", "h_lion=0.8 m;h_giraffe=3.5 m;R=6.37e6 m", "mug=2e-4 m³;per_day=0.002 m³;days=21900 days;ocean_fraction=0.6;depth=5000 m;R_E=6.4e6 m"], "2023": ["distance=4e7 m;wheel_d=0.6 m", "height=4 m", "f=165 Hz;d=157 m;v=330 m s⁻¹", "", "length=0.34 m;v_top=2.6 m s⁻¹;v_bottom=4.2 m s⁻¹", "theta=30 °", "d=1 m;T=0.84 s", "l=1", "V_open=5 V;R=2 Ω;drop=0.1 V;R2=0.4 Ω;supply=240 V;R_low=1e5 Ω;I_device=4e-4 A;V_meter=90 V;range=300 V;I_full=1e-3 A", "p_max=2000 Pa;r1=0.02 m;r2=0.04 m;r3=0.06 m;p1=1800 Pa;p2=1300 Pa"], "2022": ["R_E=6.37e6 m;density=5500 kg m⁻³", "", "m=0.001 kg;d=0.01 m;t=10 s", "", "f=60000 Hz;v=330 m s⁻¹", "", "V=1e-10 m³;area=0.1 m²", "", "a_lead=12 mm;a_concrete=60 mm;y=1000 mm", "P=50 W;V=230 V;T_hot=2250 K;T_room=300 K;bulb_P=24 W;bulb_V=12 V;length=0.12 m;c=134 J kg⁻¹ K⁻¹;density=19300 kg m⁻³;resistivity=6.6e-7 Ω m", "pd=5 V;power=2 W"], "2020": ["t=3e-7 m;r=0.1 m;water_density=1000 kg m⁻³", "", "ring=27000 m", "", "m=4 kg;angle=40 °", "mach=3;height=15000 m", "radius=4 m;T=2 s", "", "fraction=0.25;tension_ratio=0.8333", "density=971 kg m⁻³;M=0.023 kg mol⁻¹", "", "Vc=1.8 V;emf=5 V;I=0.024 A;period=0.04 s;slope=0.04 A V⁻¹;I_max=0.01 A"]};
+const CON=[['π',Math.PI,''],['g',9.81,'m s⁻²'],['c',3e8,'m s⁻¹'],['e',1.6e-19,'C'],['h',6.63e-34,'J s'],['m_e',9.11e-31,'kg'],['m_p',1.67e-27,'kg'],['N_A',6.02e23,'mol⁻¹']];
 const work=get('iphoWork',{});let pq=null,nums=[];
 const calc=$('#calc'),tools=$('#tools'),pickBar=$('#pick').parentNode,own=el('div','','bar'),pad=el('div',''),notes=document.createElement('textarea'),cv=document.createElement('canvas'),ctx=cv.getContext('2d'),reply=el('p','');
 cv.width=800;cv.height=400;cv.style.cssText='display:block;width:100%;max-width:800px;background:#fff;border:1px solid var(--line);border-radius:8px;touch-action:none';cv.setAttribute('aria-label','Sketch pad');
@@ -329,7 +399,7 @@ cv.onpointerdown=e=>{last=at(e);cv.setPointerCapture(e.pointerId)};cv.onpointerm
 cv.onpointerup=cv.onpointercancel=()=>{last=null;if(pq){work[pq].s=cv.toDataURL();keep()}};
 pad.append(el('h3','Sketch pad'),cv,el('button','Clear sketch','',()=>{ctx.clearRect(0,0,800,400);if(pq){delete work[pq].s;keep()}}),el('h3','Notes'),notes);
 const custom=document.createElement('input');custom.placeholder='Any number, e.g. 2.5e-3';custom.setAttribute('aria-label','Your own number');
-const block=(name,v)=>add({k:'q',name,v,t:String(Number(v.toPrecision(4)))});
+const block=(name,v,u='')=>add({k:'q',name,v,t:(Number(v.toPrecision(4))+' '+u).trim()});
 const answerBlock=()=>add({k:'a',name:'Result',in:[null]});
 const back=el('button','← Back to paper','',()=>go('paper')),shown=el('button','Show answer','',()=>{});
 own.append(back,custom,el('button','Add number','',()=>{const v=Number(custom.value);if(custom.value.trim()&&Number.isFinite(v)){block(custom.value.trim(),v);custom.value=''}}),el('button','Add result block','',answerBlock),el('button','Clear blocks','',()=>{N=[];sel=null;answerBlock()}),shown);
@@ -342,8 +412,8 @@ const l1=load;load=()=>{if(pq){pq=null;mode(false)}l1()};
 function solve(y,k){go('calc');const row=PAPERS.find(p=>p[0]===y),[mc,ranges,ans]=row[2][k],key=y+'-'+k;
 const saved=work[key]||(work[key]={});pq=key;nums=ranges;mode(true);help.textContent='';sel=null;past=[];
 const img=new Image();img.src=row[3][k];img.alt=`${y} paper, question ${k+1}`;img.style.cssText='display:block;max-width:100%;max-height:60vh;overflow:auto;background:#fff;margin-bottom:8px';
-const q=$('#q');q.replaceChildren(img,'Given values (SI units): ');GIV[y][k].split(' ').filter(Boolean).forEach(s=>{const [n,v]=s.split('=');q.append(el('button',n+' = '+v,'',()=>block(n,+v)),' ')});
-tools.replaceChildren(...CON.map(([n,v])=>el('button',n,'',()=>block(n,v))),...Object.entries(OPS).map(([id,o])=>el('button','+ '+o[0],'',()=>add({k:'f',f:id,in:F[id][1].map(()=>null)}))));
+const q=$('#q');q.replaceChildren(img,'Given values: ');GIV[y][k].split(';').filter(Boolean).forEach(s=>{const [n,r]=s.split('='),[v,...w]=r.split(' '),u=w.join(' ');q.append(el('button',`${n} = ${r}`,'',()=>block(n,+v,u)),' ')});
+tools.replaceChildren(...CON.map(([n,v,u])=>el('button',u?`${n} (${u})`:n,'',()=>block(n,v,u))),...Object.entries(OPS).map(([id,o])=>el('button','+ '+o[0],'',()=>add({k:'f',f:id,in:F[id][1].map(()=>null)}))));
 reply.textContent='';shown.onclick=()=>reply.textContent=ans?(mc?[...mc].join(' or ')+'. ':'')+ans:'Answer: '+mc;
 notes.value=saved.t||'';ctx.clearRect(0,0,800,400);if(saved.s){const s=new Image();s.onload=()=>{if(pq===key)ctx.drawImage(s,0,0)};s.src=saved.s}
 N=saved.n||[];if(N.length)draw();else answerBlock();scrollTo(0,0)}
@@ -383,7 +453,7 @@ const d3=draw;draw=()=>{d3();world.classList.toggle('linking',!!sel);world.query
 addEventListener('keydown',e=>{if(calc.hidden||e.target.closest('input,textarea,select'))return;if(e.key==='Escape'){stage.classList.remove('full');setRub(false)}else if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();undo.click()}else if(e.key==='e'&&!e.ctrlKey&&!e.metaKey)setRub(!rub)});
 function paperProgress(){const p=$('#progress');p.append(el('h2','SPC papers'));
 for(const [y,,list] of PAPERS){const n=list.filter((q,k)=>done[y+'-'+k]).length,row=el('div',`${y}: ${n} of ${list.length} done`),m=document.createElement('progress');m.max=list.length;m.value=n;m.style.cssText='display:block;width:min(100%,360px)';row.append(m);p.append(row)}
-p.append(el('button','Reset paper progress','',e=>{if(e.target.textContent!=='Press again to reset'){e.target.textContent='Press again to reset';return}done={};put('iphoPaper',done);showPaper();progress();paperProgress()}))}
+p.append(el('button','Reset paper progress','',e=>{if(e.target.textContent!=='Press again to reset'){e.target.textContent='Press again to reset';return}done={};put('iphoPaper',done);showPaper();starAll();progress();paperProgress();backup()}))}
 nav.querySelector('[data-p=progress]').addEventListener('click',paperProgress);
 const art=`<svg viewBox="0 0 420 230" role="img" aria-label="Mass and speed blocks wired into a kinetic energy formula"><path class="w" d="M120 55C170 55 150 100 200 100M120 175C170 175 150 130 200 130M330 115H345"/><rect x="10" y="30" width="110" height="50" rx="3"/><text x="24" y="60">m = 2 kg</text><rect x="10" y="150" width="110" height="50" rx="3"/><text x="24" y="180">v = 3 m/s</text><rect x="200" y="80" width="130" height="70" rx="3"/><text x="232" y="120">½mv²</text><rect x="345" y="92" width="65" height="46" rx="3"/><text x="360" y="120">9 J</text></svg>`;
 nav.querySelector('[data-p=home]').addEventListener('click',()=>{const h=home.querySelector('h1'),lead=h.nextElementSibling,start=lead.nextElementSibling,hero=el('div','','hero'),text=el('div',''),pic=el('div','');h.textContent='Solve physics without the scratch paper.';pic.innerHTML=art;home.prepend(hero);text.append(h,lead,start);hero.append(text,pic);
@@ -405,5 +475,21 @@ fxSel.setAttribute('aria-label','Formula library');fxSel.add(new Option('Formula
 const fxGo=()=>{if(!fxIn.value.trim())return;try{const id='x:'+fxIn.value.trim(),f=fxAdd(id);add({k:'f',f:id,in:f[1].map(()=>null)});fxIn.value='';fxNote.textContent='Formula block added.'}catch(e){fxNote.textContent=e.message+'. Try something like m*g*h.'}};
 fxIn.onkeydown=e=>{if(e.key==='Enter')fxGo()};fxBar.append(fxIn,el('button','Add formula','go',fxGo),fxSel,fxNote);stage.before(fxBar);
 const d4=draw;draw=()=>{N.forEach(n=>{if(n.f&&n.f.startsWith('x:'))fxAdd(n.f)});d4()};
+var stars=get('iphoStar',{});
+const showSel=el('select',''),mockBtn=el('button','Start 60-minute mock','go',()=>mockEnd?endMock('Mock ended.'):startMock()),mockNote=el('p',''),clockBtn=el('button','','',()=>go('paper'));let mockEnd=0,mockTimer=null,mockBefore=0;
+clockBtn.id='clock';clockBtn.hidden=true;clockBtn.title='Back to the paper';document.body.append(clockBtn);
+['All questions','Not done','Review later'].forEach(t=>showSel.add(new Option(t)));showSel.setAttribute('aria-label','Which questions to show');
+const tools2=el('div','','bar');tools2.append(showSel,mockBtn);qs.before(tools2,mockNote);
+const key=k=>PAPERS[+yr.value][0]+'-'+k,doneCount=()=>PAPERS[+yr.value][2].filter((q,k)=>done[key(k)]).length;
+function filter(){[...qs.children].forEach((box,k)=>box.hidden=showSel.value==='Not done'?!!done[key(k)]:showSel.value==='Review later'&&!stars[key(k)])}
+function starAll(){[...qs.children].forEach((box,k)=>{const b=el('button','','',()=>{if(stars[key(k)])delete stars[key(k)];else stars[key(k)]=1;put('iphoStar',stars);paint();filter()}),paint=()=>{b.textContent=stars[key(k)]?'★ Saved for review':'☆ Review later'};paint();box.append(b)});filter()}
+function startMock(){mockEnd=Date.now()+3600000;mockBefore=doneCount();pm.classList.add('mock');shown.style.display='none';yr.disabled=true;mockBtn.textContent='End mock';mockNote.textContent='Answers are hidden until the mock ends. Mark each question as done when you finish it.';clockBtn.hidden=false;const tick2=()=>{const t=Math.max(0,Math.round((mockEnd-Date.now())/1000));clockBtn.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');if(!t)endMock('Time is up.')};tick2();mockTimer=setInterval(tick2,1000)}
+function endMock(msg){clearInterval(mockTimer);mockEnd=0;pm.classList.remove('mock');shown.style.display='';yr.disabled=false;mockBtn.textContent='Start 60-minute mock';clockBtn.hidden=true;mockNote.textContent=`${msg} You marked ${Math.max(0,doneCount()-mockBefore)} more questions as done. Check them against the answers.`}
+showSel.onchange=filter;yr.onchange=()=>{showPaper();starAll()};starAll();
+nav.querySelector('[data-p=home]').addEventListener('click',()=>{home.querySelector('.hero .go').after(' ',el('button','Surprise me','',()=>{const left=Q.map((q,j)=>j).filter(j=>!solved.includes(j)),pool=left.length?left:Q.map((q,j)=>j);open(pool[Math.floor(Math.random()*pool.length)])}))});
+function backup(){const p=$('#progress'),box=document.createElement('textarea'),note=el('p','');box.rows=4;box.setAttribute('aria-label','Backup code');box.placeholder='Paste a backup code here to restore it';box.style.cssText='width:100%;max-width:640px;box-sizing:border-box';
+p.append(el('h2','Back up your progress'),el('p','Move your solved questions, ticks and review list to another device or website.'),box,el('br',''),el('button','Create backup code','',async()=>{box.value=JSON.stringify({solved,dates,score,done,stars});box.select();try{await navigator.clipboard.writeText(box.value);note.textContent='Copied.'}catch(e){note.textContent='Copy the code above.'}}),el('button','Restore from code','',()=>{let d;try{d=JSON.parse(box.value);if(!Array.isArray(d.solved))throw 0}catch(e){note.textContent='That is not a valid backup code.';return}
+for(const j of d.solved)if(Number.isInteger(j)&&j>=0&&j<Q.length&&!solved.includes(j))solved.push(j);Object.assign(dates,d.dates);Object.assign(done,d.done);Object.assign(stars,d.stars);if(Array.isArray(d.score)&&d.score[1]>score[1])score=d.score.map(Number);put('ipho',solved);put('iphoDates',dates);put('iphoDrill',score);put('iphoPaper',done);put('iphoStar',stars);showPaper();starAll();go('progress')}),note)}
+nav.querySelector('[data-p=progress]').addEventListener('click',backup);
 load();go('home');
 </script></body></html>
